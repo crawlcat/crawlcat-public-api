@@ -1,23 +1,20 @@
 #!/usr/bin/env php
 <?php
 /**
- * POST /v1/documents — requires PHP 8+ with curl extension.
+ * POST /v1/sites — requires PHP 8+ with curl extension.
  */
 
-$apiKey = getenv('SPEECHDUB_API_KEY');
+$apiKey = getenv('CRAWLCAT_API_KEY');
 if ($apiKey === false || $apiKey === '') {
-    fwrite(STDERR, "Set SPEECHDUB_API_KEY to your sd_live_ key\n");
+    fwrite(STDERR, "Set CRAWLCAT_API_KEY to your sd_live_ key\n");
     exit(1);
 }
 
-$base = rtrim(getenv('SPEECHDUB_API_BASE') ?: 'https://api.speechdub.com/v1', '/');
-$url = $base . '/documents';
+$siteUrl = getenv('CRAWLCAT_SITE_URL') ?: 'https://example.com';
+$base = rtrim(getenv('CRAWLCAT_API_BASE') ?: 'https://api.crawl.cat/v1', '/');
+$url = $base . '/sites';
 
-$payload = json_encode([
-    'title' => 'API demo',
-    'language' => 'en',
-    'text' => 'Hello from the Speechdub API. This document appears in your library.',
-], JSON_THROW_ON_ERROR);
+$payload = json_encode(['url' => $siteUrl], JSON_THROW_ON_ERROR);
 
 $ch = curl_init($url);
 curl_setopt_array($ch, [
@@ -26,7 +23,6 @@ curl_setopt_array($ch, [
     CURLOPT_HTTPHEADER => [
         'Authorization: Bearer ' . $apiKey,
         'Content-Type: application/json',
-        'Idempotency-Key: demo-create-' . time(),
     ],
     CURLOPT_POSTFIELDS => $payload,
 ]);

@@ -4,35 +4,32 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
-/** POST /v1/audio/speech — prints raw JSON (decode audio_data in your app). */
-public class SynthesizeSpeech {
+/** POST /v1/sites — Java 11+. Run: javac ImportSite.java && java ImportSite */
+public class ImportSite {
   public static void main(String[] args) throws Exception {
-    String apiKey = System.getenv("SPEECHDUB_API_KEY");
+    String apiKey = System.getenv("CRAWLCAT_API_KEY");
     if (apiKey == null || apiKey.isBlank()) {
-      System.err.println("Set SPEECHDUB_API_KEY to your sd_live_ key");
+      System.err.println("Set CRAWLCAT_API_KEY to your sd_live_ key");
       System.exit(1);
     }
 
-    String base = System.getenv().getOrDefault("SPEECHDUB_API_BASE", "https://api.speechdub.com/v1");
+    String siteUrl = System.getenv().getOrDefault("CRAWLCAT_SITE_URL", "https://example.com");
+    String base = System.getenv().getOrDefault("CRAWLCAT_API_BASE", "https://api.crawl.cat/v1");
     if (base.endsWith("/")) {
       base = base.substring(0, base.length() - 1);
     }
 
-    String body =
-        """
-        {"input":"This is a short synthesis test.","voice_id":"F1","language":"en"}
-        """;
+    String body = String.format("{\"url\":\"%s\"}", siteUrl.replace("\"", "\\\""));
 
     HttpClient client =
         HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(30)).build();
 
     HttpRequest request =
         HttpRequest.newBuilder()
-            .uri(URI.create(base + "/audio/speech"))
-            .timeout(Duration.ofSeconds(120))
+            .uri(URI.create(base + "/sites"))
+            .timeout(Duration.ofSeconds(60))
             .header("Authorization", "Bearer " + apiKey)
             .header("Content-Type", "application/json")
-            .header("Idempotency-Key", "demo-speech-" + System.currentTimeMillis())
             .POST(HttpRequest.BodyPublishers.ofString(body))
             .build();
 
@@ -41,12 +38,6 @@ public class SynthesizeSpeech {
       System.err.println(response.body());
       System.exit(1);
     }
-    // Truncate huge base64 in the terminal; parse JSON in production code.
-    String out = response.body();
-    if (out.length() > 500) {
-      System.out.println(out.substring(0, 500) + "... (truncated)");
-    } else {
-      System.out.println(out);
-    }
+    System.out.println(response.body());
   }
 }
