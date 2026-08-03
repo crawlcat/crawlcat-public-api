@@ -4,11 +4,11 @@
 
 Connect Google Search Console in the app, crawl your sites, export **Copy for AI** markdown for Cursor, Claude, or Codex, and read issues, pages, and crawl logs over HTTP. Same billing and plan limits as [app.crawl.cat](https://app.crawl.cat). Official **MCP server** for ChatGPT, Cursor, and Claude Desktop: [mcp.crawl.cat](https://mcp.crawl.cat/mcp).
 
-The live API runs at **`https://api.crawl.cat/v1`**. This repository is the **GitHub developer hub** (examples and docs links). The service implementation lives in the [Crawlcat monorepo](https://github.com/crawlcat/crawlcat-app) (`apps/api`).
+The live API runs at **`https://api.crawl.cat/v1`**. This repository is the **GitHub developer hub** for REST examples and documentation links.
 
 **Keywords:** SEO audit API · site crawler API · technical SEO · OpenAPI · REST API · MCP server · Copy for AI · LLM report export · web crawl automation
 
-**Useful links:** [Live API](#live-api) · [Help Center](#help-center) · [App & account](#crawlcat-app) · [Website](#website) · [Community](#community--support) · [Source code](#source-code--examples)
+**Useful links:** [Live API](#live-api) · [Help Center](#help-center) · [Web app](#web-app) · [Website](#website) · [Community](#community--support) · [Related repos](#related-repos)
 
 ## What you can build
 
@@ -109,7 +109,7 @@ Responses include standard rate-limit headers. **`429`** and **`503`** may inclu
 
 The interactive reference on docs sends try-it-out requests through a proxy to the live API (use a test key with care).
 
-### Crawlcat app
+### Web app
 
 | Resource | URL |
 |----------|-----|
@@ -140,20 +140,18 @@ The interactive reference on docs sends try-it-out requests through a proxy to t
 
 When you contact support, include the `X-Request-ID` header from the API response.
 
-### Source code & examples
+### Related repos
 
 | Resource | URL |
 |----------|-----|
 | Code examples (this repo) | [`examples/`](examples/) |
 | GitHub: API examples | [github.com/crawlcat/crawlcat-public-api](https://github.com/crawlcat/crawlcat-public-api) |
 | GitHub: agent skills | [github.com/crawlcat/crawlcat-skills](https://github.com/crawlcat/crawlcat-skills) |
-| GitHub: app + API service | [github.com/crawlcat/crawlcat-app](https://github.com/crawlcat/crawlcat-app) (see `apps/api`) |
-| MCP server (monorepo) | [crawlcat-app `apps/mcp`](https://github.com/crawlcat/crawlcat-app/tree/main/apps/mcp) |
-| API service README (monorepo) | [crawlcat-app `apps/api/README.md`](https://github.com/crawlcat/crawlcat-app/blob/main/apps/api/README.md) |
+| MCP server docs | [docs.crawl.cat/api/mcp-server](https://docs.crawl.cat/api/mcp-server) |
 
-## Local development
+## Local testing
 
-The API runs from the main Crawlcat monorepo (`crawlcat-app`, package `@chatjs/api`). Clone that repo, set `DATABASE_URL`, start dependencies, then `bun dev:api`. Point examples at `CRAWLCAT_API_BASE=http://localhost:3003/v1`.
+Point examples at a local API with `CRAWLCAT_API_BASE=http://localhost:3003/v1` (see [`examples/_config.example.env`](examples/_config.example.env)).
 
 ## License
 

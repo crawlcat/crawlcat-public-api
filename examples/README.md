@@ -8,7 +8,7 @@ Official sample calls for the [Crawlcat public API](https://api.crawl.cat/v1).
 export CRAWLCAT_API_KEY="sd_live_..."
 # optional:
 export CRAWLCAT_API_BASE="https://api.crawl.cat/v1"
-# local monorepo dev:
+# local dev API (optional):
 # export CRAWLCAT_API_BASE="http://localhost:3003/v1"
 # required for start-audit examples:
 export CRAWLCAT_SITE_ID="your-site-uuid"
@@ -76,7 +76,6 @@ Requires `CRAWLCAT_SITE_ID` (UUID from `GET /v1/sites` or the app).
 | Public API feature page | [crawl.cat/features/public-api](https://crawl.cat/features/public-api) |
 | Code examples repo | [github.com/crawlcat/crawlcat-public-api](https://github.com/crawlcat/crawlcat-public-api) |
 | Agent skills repo | [github.com/crawlcat/crawlcat-skills](https://github.com/crawlcat/crawlcat-skills) |
-| App & API source | [github.com/crawlcat/crawlcat-app](https://github.com/crawlcat/crawlcat-app) |
 | Discord | [discord.gg/knR7Xr94Mp](https://discord.gg/knR7Xr94Mp) |
 
 Full link list: [README](../README.md#useful-links).
